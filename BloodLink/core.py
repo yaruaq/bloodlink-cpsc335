@@ -45,7 +45,20 @@ def build_index(records, key):
     Example: records with ids A, B, A  ->  ({"A": ..., "B": ...}, ["A"])
     Target: expected O(n) time.
     """
-    raise NotImplementedError("Part 1: build_index")
+    index = {}
+    duplicates = []
+    reported = set()          
+
+    for record in records:
+        k = record[key]
+        if k in index:
+            if k not in reported:
+                reported.add(k)
+                duplicates.append(k)
+        else:
+            index[k] = record  
+
+    return index, duplicates
 
 
 # =====================================================================
@@ -61,7 +74,26 @@ def merge_sort(items, key=lambda x: x):
               (when the keys are equal, take from the LEFT half -> stable)
     Target: O(n log n).
     """
-    raise NotImplementedError("Part 2: merge_sort")
+    if len(items) <= 1:     # base case: already sorted
+        return list(items)  # return a new copy
+
+    mid = len(items) // 2  # middle
+    left = merge_sort(items[:mid], key) # left
+    right = merge_sort(items[mid:], key) # right
+
+    sorted_items = []
+    i = j = 0
+    while i < len(left) and j < len(right):
+        if key(left[i]) <= key(right[j]):   
+            sorted_items.append(left[i])
+            i += 1
+        else:
+            sorted_items.append(right[j])
+            j += 1
+    sorted_items.extend(left[i:])
+    sorted_items.extend(right[j:])
+
+    return sorted_items
 
 
 def lower_bound(sorted_items, target, key=lambda x: x):
@@ -73,7 +105,14 @@ def lower_bound(sorted_items, target, key=lambda x: x):
     Example: [1, 3, 3, 5, 9] with target 3 -> 1,  target 4 -> 3,  target 10 -> 5
     Target: O(log n).  Keep two pointers lo, hi and halve the range each step.
     """
-    raise NotImplementedError("Part 2: lower_bound")
+    lo, hi = 0, len(sorted_items)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if key(sorted_items[mid]) < target:
+            lo = mid + 1      # mid is too small, so the answer is to its right
+        else:
+            hi = mid          # mid might be the answer; keep it in the range
+    return lo
 
 
 # =====================================================================
@@ -98,18 +137,43 @@ class MinHeap:
 
     def push(self, priority, item):
         """Add an item. Append at the end, then 'bubble up'. O(log n)."""
-        raise NotImplementedError("Part 3: MinHeap.push")
+        a = self._a
+        a.append((priority, self._count, item))
+        self._count += 1
+        i = len(a) - 1
+        while i > 0 and a[i][:2] < a[(i - 1) // 2][:2]:   # smaller than parent?
+            p = (i - 1) // 2
+            a[i], a[p] = a[p], a[i]                         # swap up
+            i = p
+
 
     def peek(self):
         """Return (priority, item) with the smallest priority without removing it.
         Raise IndexError if the heap is empty. O(1)."""
-        raise NotImplementedError("Part 3: MinHeap.peek")
+        if not self._a:
+            raise IndexError("empty heap")
+        return (self._a[0][0], self._a[0][2])
 
     def pop(self):
         """Remove and return (priority, item) with the smallest priority.
         Move the last entry to the top, then 'bubble down'.
         Raise IndexError if the heap is empty. O(log n)."""
-        raise NotImplementedError("Part 3: MinHeap.pop")
+        if not self._a:
+            raise IndexError("empty heap")
+        a = self._a
+        a[0], a[-1] = a[-1], a[0]      # move the smallest to the end, last to the top
+        top = a.pop()                  # remove the smallest
+        i = 0
+        while True:
+            small = i
+            for c in (2 * i + 1, 2 * i + 2):              # check both children
+                if c < len(a) and a[c][:2] < a[small][:2]:
+                    small = c
+            if small == i:                                 # both children bigger: done
+                break
+            a[i], a[small] = a[small], a[i]               # swap down
+            i = small
+        return (top[0], top[2])
 
 
 # =====================================================================
@@ -214,7 +278,31 @@ def kmp_search(text, pattern):
     2) scan the text once, never moving backwards in the text
     Target: O(n + m).  Do not use str.find, str.index, `in` on strings, or re.
     """
-    raise NotImplementedError("Part 7: kmp_search")
+    m = len(pattern)
+    n = len(text)
+    if m == 0:
+        return []
+
+    fail = [0] * m
+    k = 0                                    # length of the current matching prefix
+    for i in range(1, m):
+        while k > 0 and pattern[i] != pattern[k]:
+            k = fail[k - 1]                  # fall back to a shorter prefix
+        if pattern[i] == pattern[k]:
+            k += 1
+        fail[i] = k
+
+    matches = []
+    k = 0                                    # how many pattern chars currently match
+    for i in range(n):
+        while k > 0 and text[i] != pattern[k]:
+            k = fail[k - 1]                  # mismatch: reuse what already matched
+        if text[i] == pattern[k]:
+            k += 1
+        if k == m:                           # full match ending at i
+            matches.append(i - m + 1)
+            k = fail[k - 1]                  # keep going, so overlaps are found
+    return matches
 
 
 # =====================================================================
