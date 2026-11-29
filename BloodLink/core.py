@@ -192,8 +192,9 @@ def greedy_select(items, capacity):
     Return (chosen_ids, total_value, total_weight), chosen_ids in the order taken.
     Target: O(n log n).
     """
-    
-    sorted_items = merge_sort(items, key=lambda item: item["value"] / item["weight"])
+
+    #The negative for the value will make it that the highest value to the weight come first
+    sorted_items = merge_sort(items, key=lambda item: -item["value"] / item["weight"])
     chosen_ids = []
     total_value = 0
     total_weight = 0
