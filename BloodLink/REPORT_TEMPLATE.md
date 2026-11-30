@@ -41,14 +41,24 @@ Run the doubling test for TWO functions. For each, paste the table (or a screens
 ## 6. Greedy vs dynamic programming
 Using your app, describe one setting where greedy loses to DP. Give the numbers from both, and explain in your own words why greedy's choice was worse.
 
+When there were 18 cooling slots and 15 candidates that are the top priority, the greedy did worse as it helped as it used 17 cooling slots but was unable to help the optimal amount of patients. As we would check between the greedy and the dynamic programming, the dynamic was able to help 80 patients while using the full cooling slot amount, while the greedy was only able to help 76 patients, missing 4 patients. While greedy can be helpful in other areas, it does not go well in this programming since it does not find the best mix between the cooling space and priority candidates.
+
 
 ## 7. The NP-hard part
 - Up to how many stops does brute force finish in under 5 seconds on your laptop?
+  
+  Brute force can have about 8 stops or less for it to finish in under 5 seconds.
 - In one example, how far was the heuristic from the exact answer?
+  
+  The answers were pretty close from the exact answer. Either they were similar or it was off by a minute when the routes were under 9 stops. When it became more than 9, it would be slower than the heuristics.
 - In 2-3 sentences: why can't we use brute force for 50 stops?
+  
+  If we were to use brute force for 50 stops, it would be unmanageable. We would get 50 factorial and it would try to check every possible stop as it is trying to find the best outcome.
 
 ## 8. Limitations
 Two limitations of your app or of the simulated data.
 
 ## 9. Contributions
 Each student writes 2-3 sentences on what they built and tested.
+
+Yarua: I built the greedy and the dynamic programming as well as the graphs and the heuristic tour. Once we got the code together, it became easy to test and to fix the bugs that was in the code since it all connects to each other. 
