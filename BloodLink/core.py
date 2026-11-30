@@ -435,7 +435,40 @@ def tour_heuristic(start, stops, dist):
        reversal helps
     Return (order, cost) in the same format as tour_brute_force.
     """
-    raise NotImplementedError("Part 8: tour_heuristic")
+    if len(stops) == 0:
+        return ([start], 0)
+    
+    #We get our nearest neighbor
+    order = [start]
+    unvisited = list(stops)
+    current = start
+
+    while len(unvisited) > 0:
+        nearest = unvisited[0]
+        for stop in unvisited:
+            if dist[current][stop] < dist[current][nearest]:
+                nearest = stop
+
+        order.append(nearest)
+        unvisited.remove(nearest)
+        current = nearest
+        
+    #The 2-opt
+    improved = True
+    while improved:
+        improved = False
+        for i in range(1, len(order) - 1):
+            for j in range(i + 1, len(order)):
+                new_order = order[:]                            #Reversing the route
+                new_order[i:j+1] = reversed(new_order[i:j+1])   #Makes a copy then reverse
+                #Get to check if our route has improved
+                if tour_cost(new_order, dist) < tour_cost(order, dist):
+                    order = new_order
+                    improved = True
+                    break
+            if improved:
+                break
+    return (order, tour_cost(order, dist))
 
 
 # =====================================================================
