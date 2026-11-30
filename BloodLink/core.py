@@ -482,17 +482,23 @@ def tour_heuristic(start, stops, dist):
     improved = True
     while improved:
         improved = False
-        for i in range(1, len(order) - 1):        #Starts at 1, since 0 is the start
-            for j in range(i + 1, len(order)):    #Possible ending for the route
-                new_order = order[:]                            #Creates a copy of the route
-                new_order[i:j+1] = reversed(new_order[i:j+1])   #Reverse the route; a different visiting order
-                #Get to check if our route has improved
-                if tour_cost(new_order, dist) < tour_cost(order, dist):    #If reverse is shorter, we keep the improvement
-                    order = new_order
-                    improved = True
-                    break
-            if improved:                            #Restart the outer loop if it was improved
-                break
+        best_cost = tour_cost(order, dist)
+        best_order = order
+        
+        for i in range(1, len(order) - 1):      #Starting at 1, since 0 is the start
+            for j in range(i + 1, len(order)):  #Possible ending for the route
+                new_order = order[:]                            #Creates a copy of the current
+                new_order[i:j+1] = reversed(new_order[i:j+1])   #Reverse the the route between i and j; a different visiting order
+
+                new_cost = tour_cost(new_order, dist)       #Calculate our new route cost
+                
+                if new_cost < best_cost:            #Check if reverse is better
+                    best_cost = new_cost
+                    best_order = new_order
+            if best_cost < tour_cost(order, dist):
+                order = best_order
+                improved = True
+                
     return (order, tour_cost(order, dist))
 
 
