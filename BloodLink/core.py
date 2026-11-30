@@ -423,7 +423,19 @@ def tour_brute_force(start, stops, dist):
     (do not repeat start at the end). If stops is empty return ([start], 0).
     Target: O(n!) - only for about 9 stops or fewer.
     """
-    raise NotImplementedError("Part 8: tour_brute_force")
+    if len(stops) == 0:                         # no tour stay at start
+        return ([start], 0)
+
+    best_order = None
+    best_cost = None
+    for perm in permutations(stops):            # runs every different order of stops
+        order = [start] + list(perm)            # sets the tour to always be at the start
+        cost = tour_cost(order, dist)           # includes the trip back to start
+        if best_cost is None or cost < best_cost:
+            best_order = order                  # new best tour
+            best_cost = cost
+
+    return (best_order, best_cost)
 
 
 def tour_heuristic(start, stops, dist):
