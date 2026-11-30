@@ -3,9 +3,9 @@
 Export this file as a PDF named `Report_<Theme>_<LastName1>_<LastName2>.pdf` and submit it on Canvas.
 
 ## 1. Team and project
-- Project option: GridRestore / ShipSmart / BloodLink
+- Project option: BloodLink
 - Student A (Parts 1, 2, 3, 7):
-- Student B (Parts 4, 5, 6):
+- Student B (Parts 4, 5, 6): Yarua Quintanilla
 - Why we chose this project (2-3 sentences):
 
 ## 2. Links
@@ -22,14 +22,14 @@ Paste a screenshot of `python check_project.py` (the summary lines).
 | 2 | merge_sort | | |
 | 2 | lower_bound | | |
 | 3 | MinHeap.push / pop | | |
-| 4 | greedy_select | | |
-| 5 | dp_select | | |
-| 6 | bfs_reachable | | |
-| 6 | dijkstra | | |
-| 6 | mst_kruskal | | |
+| 4 | greedy_select | O(n log n) |As it goes through a merge_sort, it has O(n log n) time then goes linear after. |
+| 5 | dp_select |O(n x C) |It would go through every possibility from the items to the capacity it has. |
+| 6 | bfs_reachable |O(V + E) |It would visit every vertex while studying the edge we see. |
+| 6 | dijkstra |O((V + E) log V) |As it processes the vertexes and the edges, it would be O(V log V) and O(E log V); putting it altogether would then be O((V + E) log V). |
+| 6 | mst_kruskal |O(E log E) |As it sorts and iterates through all the edges, it becomes E log E since it has nothing to do with vertices. |
 | 7 | kmp_search | | |
 | 8 | tour_brute_force | | |
-| 8 | tour_heuristic | | |
+| 8 | tour_heuristic |O(n^k) |Even though it goes through shortcuts that would give a good answer, there is no guarantee that it would work. |
 
 ## 5. Doubling test (Speed report tab)
 Run the doubling test for TWO functions. For each, paste the table (or a screenshot) and answer:
