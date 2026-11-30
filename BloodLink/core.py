@@ -336,9 +336,32 @@ def mst_kruskal(nodes, edges):
     (u, v, cost) in the order added. Target: O(E log E).
     """
     parent = {}
+    rank = {}
     
     for node in nodes:
         parent[node] = node
+        rank[node] = 0
+
+def find(node):
+        if parent[node] != node:
+            parent[node] = find(parent[node])
+        return parent[node]
+
+    def union(u, v):
+        root_u = find(u)
+        root_v = find(v)
+
+        if root_u == root_v:
+            return False
+
+        if rank[root_u] < rank[root_v]:
+            parent[root_u] = root_v
+        elif rank[root_u] > rank[root_v]:
+            parent[root_v] = root_u
+        else:
+            parent[root_v] = root_u
+            rank[root_u] += 1
+        return True       
 
     sorted_edges = merge_sort(edges, key=lambda edge: edge[2])
 
@@ -346,22 +369,12 @@ def mst_kruskal(nodes, edges):
     total_cost = 0
 
     for u, v, cost in sorted_edges:
-        root_u = u
-        while parent[root_u] != root_u:
-            root_u = parent[root_u]
-            
-        root_v = v
-        while parent[root_v] != root_v:
-            root_v = parent[root_v]
-
-        if root_u != root_v:
+        if union(u, v):
             tree_edges.append((u, v, cost))
             total_cost += cost
 
-            parent[root_u] = root_v
-
-        if len(tree_edges) == len(nodes) - 1:
-            break
+            if len(tree_edges) == len(nodes) - 1:
+                break
 
     return tree_edges, total_cost
 
