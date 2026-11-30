@@ -9,11 +9,13 @@ Export this file as a PDF named `Report_<Theme>_<LastName1>_<LastName2>.pdf` and
 - Why we chose this project (2-3 sentences):
 
 ## 2. Links
-- Live app (Streamlit Community Cloud): https://
-- GitHub repository: https://
+- Live app (Streamlit Community Cloud): https://localhost:8501
+- GitHub repository: https://github.com/yaruaq/bloodlink-cpsc335.git
 
 ## 3. Self-check result
 Paste a screenshot of `python check_project.py` (the summary lines).
+<img width="694" height="243" alt="Screen Shot 2026-11-29 at 8 28 37 PM" src="https://github.com/user-attachments/assets/a87c7faf-433b-4a86-b3aa-87959085b24f" />
+
 
 ## 4. Big-O table
 | Part | Function | Time complexity | One sentence: why |
@@ -38,6 +40,7 @@ Run the doubling test for TWO functions. For each, paste the table (or a screens
 
 ## 6. Greedy vs dynamic programming
 Using your app, describe one setting where greedy loses to DP. Give the numbers from both, and explain in your own words why greedy's choice was worse.
+
 
 ## 7. The NP-hard part
 - Up to how many stops does brute force finish in under 5 seconds on your laptop?
