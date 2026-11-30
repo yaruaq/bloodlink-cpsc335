@@ -200,8 +200,8 @@ def greedy_select(items, capacity):
     total_weight = 0
 
     for item in sorted_items:
-        if total_weight + item["weight"] <= capacity:
-            chosen_ids.append(item["id"])
+        if total_weight + item["weight"] <= capacity:        #Adding an item that will stay within capacity
+            chosen_ids.append(item["id"])                    #Updates the total if the item gets added
             total_value += item["value"]
             total_weight += item["weight"]
     return chosen_ids, total_value, total_weight
@@ -223,14 +223,14 @@ def dp_select(items, capacity):
     as the items list. Target: O(n * capacity) time.
     """
     n = len(items)
-    dp = [[0] * (capacity + 1) for _ in range(n + 1)]
+    dp = [[0] * (capacity + 1) for _ in range(n + 1)]        #Created a DP table
 
-    for i in range(1, n + 1):
+    for i in range(1, n + 1):                                #Fills the table one item at a time
         item = items[i - 1]
         weight = item["weight"]
         value = item["value"]
         
-        for c in range(capacity + 1):
+        for c in range(capacity + 1):                        #Checks our capacity through every possibility
             dp[i][c] = dp[i - 1][c]
             if weight <= c:
                 dp[i][c] = max(dp[i - 1][c], value + dp[i - 1][c - weight])
@@ -239,7 +239,7 @@ def dp_select(items, capacity):
     total_weight = 0
     c = capacity
 
-    for i in range(n, 0, -1):
+    for i in range(n, 0, -1):                              #Works backwards through our items in an optimal solution
         if dp[i][c] != dp[i - 1][c]:
             item = items[i - 1]
             chosen_ids.append(item["id"])
@@ -247,7 +247,7 @@ def dp_select(items, capacity):
             c -= item["weight"]
             
     chosen_ids.reverse()
-    total_value = dp[n][capacity]
+    total_value = dp[n][capacity]                        #Max achievable value
     
     return chosen_ids, total_value, total_weight
 
@@ -265,15 +265,15 @@ def bfs_reachable(graph, start, blocked_edge=None):
     Return a dict  node -> number of hops from start  for every reachable node
     (start itself has 0). Use collections.deque as the queue. Target: O(V + E).
     """
-    visited = {start}
-    distance = {start: 0}
+    visited = {start}            #Keeps track of visited nodes
+    distance = {start: 0}        #Stores the distance from our start position
     queue = deque([start])
     
     while queue:
         current = queue.popleft()
         
         for neighbor, weight in graph.get(current, []):
-            if blocked_edge is not None:
+            if blocked_edge is not None:                #Checks whether the currect matches with a blocked_edge
                 if (current, neighbor) == blocked_edge or (neighbor, current) == blocked_edge:
                     continue
             if neighbor not in visited:
@@ -297,16 +297,16 @@ def dijkstra(graph, start):
     pq = MinHeap()
     pq.push(0, start)
     
-    while len(pq) > 0:
-        d, u = pq.pop()
-        if d > dist[u]:
+    while len(pq) > 0:             #Continue if there are nodes in the queue
+        d, u = pq.pop()            #Remove nodes with a small distance
+        if d > dist[u]:            #If entry is too far, we skip
             continue
         
         for v, w in graph.get(u, []):
             new_dist = d + w
 
-            if v not in dist or new_dist < dist[v]:
-                dist[v] = new_dist
+            if v not in dist or new_dist < dist[v]:        #Check if it is the first time we have reached
+                dist[v] = new_dist                            #or found a short path
                 prev[v] = u
                 pq.push(new_dist, v)
                 
@@ -342,7 +342,7 @@ def mst_kruskal(nodes, edges):
         parent[node] = node
         rank[node] = 0
 
-def find(node):
+def find(node):                        #To find where a node belongs to
         if parent[node] != node:
             parent[node] = find(parent[node])
         return parent[node]
@@ -354,11 +354,11 @@ def find(node):
         if root_u == root_v:
             return False
 
-        if rank[root_u] < rank[root_v]:
+        if rank[root_u] < rank[root_v]:            #We get to put a shorter tree under a taller one
             parent[root_u] = root_v
         elif rank[root_u] > rank[root_v]:
             parent[root_v] = root_u
-        else:
+        else:                                      #If both trees are the same, we choose one
             parent[root_v] = root_u
             rank[root_u] += 1
         return True       
@@ -369,7 +369,7 @@ def find(node):
     total_cost = 0
 
     for u, v, cost in sorted_edges:
-        if union(u, v):
+        if union(u, v):                            #Trying to connect the two nodes together
             tree_edges.append((u, v, cost))
             total_cost += cost
 
@@ -470,28 +470,28 @@ def tour_heuristic(start, stops, dist):
 
     while len(unvisited) > 0:
         nearest = unvisited[0]
-        for stop in unvisited:
+        for stop in unvisited:            #Check distance from the current to each unvisited stop
             if dist[current][stop] < dist[current][nearest]:
                 nearest = stop
 
-        order.append(nearest)
-        unvisited.remove(nearest)
+        order.append(nearest)            #Add closest stop to our route
+        unvisited.remove(nearest)        #Removes the stop from unvisited
         current = nearest
         
     #The 2-opt
     improved = True
     while improved:
         improved = False
-        for i in range(1, len(order) - 1):
-            for j in range(i + 1, len(order)):
-                new_order = order[:]                            #Reversing the route
-                new_order[i:j+1] = reversed(new_order[i:j+1])   #Makes a copy then reverse
+        for i in range(1, len(order) - 1):        #Starts at 1, since 0 is the start
+            for j in range(i + 1, len(order)):    #Possible ending for the route
+                new_order = order[:]                            #Creates a copy of the route
+                new_order[i:j+1] = reversed(new_order[i:j+1])   #Reverse the route; a different visiting order
                 #Get to check if our route has improved
-                if tour_cost(new_order, dist) < tour_cost(order, dist):
+                if tour_cost(new_order, dist) < tour_cost(order, dist):    #If reverse is shorter, we keep the improvement
                     order = new_order
                     improved = True
                     break
-            if improved:
+            if improved:                            #Restart the outer loop if it was improved
                 break
     return (order, tour_cost(order, dist))
 
