@@ -6,7 +6,7 @@ Export this file as a PDF named `Report_<Theme>_<LastName1>_<LastName2>.pdf` and
 - Project option: BloodLink
 - Student A (Parts 1, 2, 3, 7): Brandon Sam
 - Student B (Parts 4, 5, 6): Yarua Quintanilla
-- Why we chose this project (2-3 sentences):
+- Why we chose this project (2-3 sentences): We chose this project because it was intriguing to see how this empty simulation would show barcodes that we would need to find or the routes that would be best taken. It would be fascinating to see how our code would be implemented into this blood bank simulation.
 
 ## 2. Links
 - Live app (Streamlit Community Cloud): https://localhost:8501
