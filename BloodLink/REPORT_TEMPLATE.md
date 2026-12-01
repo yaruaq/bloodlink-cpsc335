@@ -4,7 +4,7 @@ Export this file as a PDF named `Report_<Theme>_<LastName1>_<LastName2>.pdf` and
 
 ## 1. Team and project
 - Project option: BloodLink
-- Student A (Parts 1, 2, 3, 7):
+- Student A (Parts 1, 2, 3, 7): Brandon Sam
 - Student B (Parts 4, 5, 6): Yarua Quintanilla
 - Why we chose this project (2-3 sentences):
 
@@ -20,23 +20,46 @@ Paste a screenshot of `python check_project.py` (the summary lines).
 ## 4. Big-O table
 | Part | Function | Time complexity | One sentence: why |
 |---|---|---|---|
-| 1 | build_index | | |
-| 2 | merge_sort | | |
-| 2 | lower_bound | | |
-| 3 | MinHeap.push / pop | | |
+| 1 | build_index | O(n) | n is the amount of things in the records, and each look up is O(1) in terms of speed.|
+| 2 | merge_sort | O(n log n) | Splits the list in half multiple times and has every item touched while trying to merge.  |
+| 2 | lower_bound | O(log n) | Each step gets rid of half of the list. |
+| 3 | MinHeap.push / pop | O(log n) | Each entry only goes down a single path in the tree that is log n tall |
 | 4 | greedy_select | O(n log n) |As it goes through a merge_sort, it has O(n log n) time then goes linear after. |
 | 5 | dp_select |O(n x C) |It would go through every possibility from the items to the capacity it has. |
 | 6 | bfs_reachable |O(V + E) |It would visit every vertex while studying the edge we see. |
 | 6 | dijkstra |O((V + E) log V) |As it processes the vertexes and the edges, it would be O(V log V) and O(E log V); putting it altogether would then be O((V + E) log V). |
 | 6 | mst_kruskal |O(E log E) |As it sorts and iterates through all the edges, it becomes E log E since it has nothing to do with vertices. |
-| 7 | kmp_search | | |
-| 8 | tour_brute_force | | |
+| 7 | kmp_search | O(n + m) | Each character is handled once and m is the pattern that is also handled once  |
+| 8 | tour_brute_force | O(n!) | Checks every stop and is multiplied each time a stop is added. |
 | 8 | tour_heuristic |O(n^k) |Even though it goes through shortcuts that would give a good answer, there is no guarantee that it would work. |
 
 ## 5. Doubling test (Speed report tab)
 Run the doubling test for TWO functions. For each, paste the table (or a screenshot) and answer:
 - What ratio do you see when n doubles?
 - Does it match your Big-O? If not, why might that be?
+**merge_sort**
+
+| n | seconds | ratio vs previous |
+|---|---|---|
+| 2000 | 0.003 | — |
+| 4000 | 0.0065 | 2.16 |
+| 8000 | 0.0138 | 2.12 |
+| 16000 | 0.0296 | 2.14 |
+| 32000 | 0.0631 | 2.13 |
+
+This matches O(n log n). Doubling n doubles the work, but the log n part grows slightly making the ratio ever so slightly above 2.
+
+**kmp_search**
+
+| n | seconds | ratio vs previous |
+|---|---|---|
+| 20000 | 0.0016 | — |
+| 40000 | 0.0033 | 1.98 |
+| 80000 | 0.0065 | 1.99 |
+| 160000 | 0.013 | 2.00 |
+| 320000 | 0.0264 | 2.03 |
+
+This matches O(n + m). Each character of the text is handled once so it makes sense why doubling n doubles the time as seen in the data.
 
 ## 6. Greedy vs dynamic programming
 Using your app, describe one setting where greedy loses to DP. Give the numbers from both, and explain in your own words why greedy's choice was worse.
@@ -57,8 +80,11 @@ When there were 18 cooling slots and 15 candidates that are the top priority, th
 
 ## 8. Limitations
 Two limitations of your app or of the simulated data.
+Greedy can be worse in some cases, as seen where it helped 76 patients compared to DP's 80. The simulated data is also static, whereas real data would constantly be changing.
 
 ## 9. Contributions
 Each student writes 2-3 sentences on what they built and tested.
 
 Yarua: I built the greedy and the dynamic programming as well as the graphs and the heuristic tour. Once we got the code together, it became easy to test and to fix the bugs that was in the code since it all connects to each other. 
+
+Brandon: I built part 1,2,3,7 and the brute force part of part 8. Fixing bugs was sort of easy due to the check_project file given to us.

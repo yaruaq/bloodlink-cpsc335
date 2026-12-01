@@ -342,7 +342,7 @@ def mst_kruskal(nodes, edges):
         parent[node] = node
         rank[node] = 0
 
-def find(node):                        #To find where a node belongs to
+    def find(node):                        #To find where a node belongs to
         if parent[node] != node:
             parent[node] = find(parent[node])
         return parent[node]
